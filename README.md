@@ -58,6 +58,9 @@ Nobody would hold all of these. The example shows how much the rules differ.
 - Asks whether the college's Pell recalculation date has passed. After that date a drop doesn't change the grant, if the student attended every class.
 
 ### Add my own scholarship
+- Students can paste text from their award letter. The app finds the rules, fills in the form and shows the sentence each number came from.
+- It uses fixed patterns, not AI, and never guesses. Unclear or conflicting numbers are left empty and listed for the student to check.
+- The student must confirm the rules match the letter before saving. The letter text is never saved or sent.
 - Students enter the rules from their award letter: credits per year or term, enrolment, GPA, repayment, and whether summer counts.
 - The same engine checks these awards, so they appear everywhere the built-in ones do.
 - They can be edited or deleted later.
@@ -88,7 +91,7 @@ You need Node.js 22.12 or newer (22 or 24 LTS).
 ```sh
 npm install
 npm run dev      # open the address it prints
-npm test         # run the 60 tests
+npm test         # run the 98 tests
 npm run build    # creates one file: dist/index.html
 ```
 
@@ -110,6 +113,7 @@ award value + family income ──> GradBuddy (only on request) ──> loan com
 | --- | --- |
 | `src/rules/` | One file per college or state. Rules are data, with a source link. |
 | `src/rules/custom.ts` | Turns the student's own scholarship form into the same kind of rules. |
+| `src/rules/letter.ts` | Finds rules in pasted award letter text, using fixed patterns. |
 | `src/engine/engine.ts` | Works out totals, runs each check and gives the award its worst result. |
 | `src/loans/gradbuddy.ts` | Asks GradBuddy for two loan plans. |
 | `src/ui/` and `src/App.tsx` | Screens only. They make no decisions about aid. |
@@ -155,10 +159,11 @@ The engine has 12 kinds of check, so most new colleges need no engine changes.
 
 ## Tests
 
-60 automated tests:
+98 automated tests:
 
 - **28 for the engine:** the example, GPA rounding, federal limits, unknown deadlines and impossible input.
 - **5 for own scholarships,** including a match with the built-in Kansas State rules.
+- **38 for reading award letters:** different wordings, conflicting numbers, and sentences that look like rules but aren't.
 - **11 for the newer features:** the Pell percentages and cut-off date, plus and minus grades, two-course drops and limit bars.
 - **7 for federal loans and general guarantees:** half-time limits, and 3,000 random students checked for contradictions.
 - **9 for the GradBuddy client:** what it sends, and how it handles errors, loans over budget, busy periods and unreadable replies.
@@ -172,6 +177,7 @@ The app was also checked in Chrome at phone, tablet and desktop widths. The Grad
 - Rules are fixed in the code. If a college changes a policy, someone must update the file.
 - The rules were read from official pages with AI help and still need a person to check them.
 - Award letters can differ from a college's general page.
+- The letter reader works in English and knows common wording only. It can miss a rule or misread one, so the student must compare the result with the letter.
 
 **Calculations**
 - Projected GPAs are estimates. Plus and minus grades use steps of 0.3 and 0.7, which some colleges don't.
