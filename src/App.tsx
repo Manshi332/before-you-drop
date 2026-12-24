@@ -56,12 +56,12 @@ export function App() {
         <div className="wrap">
           <a className="brand" href="#top">Before You Drop</a>
           <ul>
-            <li><a href="#aid-h">Your aid</a></li>
-            <li><a href="#you-h">Your record</a></li>
-            {!errors.length && awards.length > 0 && <li><a href="#cmp-h">Compare</a></li>}
-            <li><a href="#loan-h">Borrowing</a></li>
-            {message && !errors.length && <li><a href="#ask-h">Ask</a></li>}
-            {appealable.length > 0 && <li><a href="#appeal-h">Appeal</a></li>}
+            <li><a href="#aid">Your aid</a></li>
+            <li><a href="#you">Your record</a></li>
+            {!errors.length && awards.length > 0 && <li><a href="#cmp">Compare</a></li>}
+            <li><a href="#loan">Borrowing</a></li>
+            {message && !errors.length && <li><a href="#ask">Ask</a></li>}
+            {appealable.length > 0 && <li><a href="#appeal">Appeal</a></li>}
           </ul>
         </div>
       </nav>
@@ -91,7 +91,7 @@ export function App() {
       </header>
 
       <main>
-        <section className="band" aria-labelledby="aid-h">
+        <section className="band" id="aid" aria-labelledby="aid-h">
           <div className="wrap split">
             <div className="head">
               <h2 id="aid-h">Which aid do you have?</h2>
@@ -118,7 +118,7 @@ export function App() {
           </div>
         </section>
 
-        <section className="band tint" aria-labelledby="you-h">
+        <section className="band tint" id="you" aria-labelledby="you-h">
           <div className="wrap split">
             <div className="head">
             <h2 id="you-h">Your record so far</h2>
@@ -165,7 +165,7 @@ export function App() {
         </section>
 
         {!errors.length && awards.length > 0 && (
-          <section className="band" aria-labelledby="cmp-h">
+          <section className="band" id="cmp" aria-labelledby="cmp-h">
             <div className="wrap">
               <h2 id="cmp-h">Compare every choice</h2>
               <p>Failing and dropping can have very different results.</p>
@@ -174,7 +174,7 @@ export function App() {
           </section>
         )}
 
-        <section className="band tint" aria-labelledby="loan-h">
+        <section className="band tint" id="loan" aria-labelledby="loan-h">
           <div className="wrap split">
             <div className="head">
               <h2 id="loan-h">What would losing an award cost?</h2>
@@ -185,7 +185,7 @@ export function App() {
         </section>
 
         {message && !errors.length && (
-          <section className="band" aria-labelledby="ask-h">
+          <section className="band" id="ask" aria-labelledby="ask-h">
             <div className="wrap ask">
               <div>
                 <h2 id="ask-h">Ask your aid office</h2>
@@ -197,7 +197,7 @@ export function App() {
           </section>
         )}
         {appealable.length > 0 && (
-          <section className="band tint" aria-labelledby="appeal-h">
+          <section className="band tint" id="appeal" aria-labelledby="appeal-h">
             <div className="wrap">
               <h2 id="appeal-h">If you lose aid, appeal</h2>
               <Appeal results={appealable} />
