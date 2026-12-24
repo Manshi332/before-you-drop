@@ -1,10 +1,12 @@
 # Before You Drop
 
+**Live Link:** https://manshi332.github.io/before-you-drop/
+
 **See what dropping a course would do to your financial aid, before you do it.**
 
 Built for Cosmo Hacks 2026 (theme: Tech for Student and Community Life).
 
-**Contents:** [Problem](#the-problem) · [Example](#example) · [Features](#features) · [Run it](#run-it) · [How it works](#how-it-works) · [Rules covered](#rules-covered) · [Privacy](#privacy) · [Tests](#tests) · [Limitations](#limitations) · [What is still needed](#what-is-still-needed)
+**Contents:** [Problem](#the-problem) · [Example](#example) · [Features](#features) · [Run it](#run-it) · [How it works](#how-it-works) · [Rules covered](#rules-covered) · [Privacy](#privacy) · [Tests](#tests) · [Limitations](#limitations) 
 
 ## The problem
 
@@ -186,26 +188,6 @@ The app was also checked in Chrome at phone, tablet and desktop widths. The Grad
 **Scope**
 - It is for US aid rules only, and in English only.
 - It has not yet been tested with real students.
-
-## What is still needed
-
-### Must do before relying on it or submitting it
-- [ ] Compare every file in `src/rules/` with its official page, and update `checkedOn`
-- [ ] Run one GradBuddy estimate on the hosted site. Browser calls worked on December 25, 2026, so no server is needed
-- [ ] Host the app and test the public link
-- [ ] Watch about five students use it, and fix what confuses them
-- [ ] Complete `AI_USE.md` with what the team checked, changed and tested
-- [ ] Record the two to three minute video, stating the division at the start
-
-### Useful next
-- [ ] Repeated courses and transfer credits
-- [ ] Option to lose an award for one year in the borrowing estimate
-- [ ] A way for students and aid offices to suggest rules, with a person checking each one
-- [ ] Reminders when a rule file has not been checked recently
-
-## How AI was used
-
-Claude (Anthropic) helped with research and wrote the first version of the code, tests and this README. See [AI_USE.md](AI_USE.md) for details and for what the team did.
 
 ## Disclaimer
 
