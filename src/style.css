@@ -1,5 +1,5 @@
 /* Look: a three-part registration slip on carbon paper. White, pink and canary copies, red stamp. */
-:root{color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:76px;
+:root{color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:56px;
   --carbon:light-dark(#232c78,#161a45);--on-carbon:#fff;--on-carbon-soft:#d3d8fb;
   --bg:light-dark(#fff,#10122b);--sheet:light-dark(#fff,#1c2048);--tint:light-dark(#eef0fc,#171a3c);
   --pink:light-dark(#f7b9c8,#8f4a63);--canary:light-dark(#ffe27a,#a58a2c);
@@ -104,6 +104,10 @@ form .fields{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))
 .glossary{background:var(--sheet);border:1px solid var(--line);border-radius:6px;margin:0 0 28px}.glossary summary{justify-content:space-between}
 .glossary dl{padding:0 18px 8px;margin:0}.glossary dl div{display:block}.glossary dt{font-weight:700}.glossary dd{font-size:16px;font-weight:400}
 .custom{margin-top:20px;padding:24px;background:var(--tint);border:1px solid var(--solid);border-radius:6px}
+h4{font-size:16px;margin:0 0 4px}
+.letter{margin:16px 0 28px}.letter .field{display:block}.letter .field>span{display:block;margin-bottom:4px}.letter small{display:block;margin-top:6px}
+.reading{background:var(--sheet);border-left:8px solid var(--canary);padding:18px 20px;margin-top:20px}
+.reading li{margin:8px 0}.reading q{display:block;font-size:15px;color:var(--soft)}.reading ul+h4{margin-top:18px}.reading .ready{margin-bottom:12px}
 dl{margin:12px 0}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 dd{margin:0;font-weight:700;font-size:19px}
 .loan-result{margin-top:28px}
@@ -135,7 +139,7 @@ footer.band{background:var(--carbon);color:var(--on-carbon-soft);font-size:15px;
 @media(min-width:941px){.split .head{position:sticky;top:88px}}
 @media(max-width:940px){.work,.ask,.split{grid-template-columns:minmax(0,1fr)}.work{gap:52px}.slip{margin-right:16px}}
 @media(max-width:560px){
-  .bar .wrap{display:block;padding-top:8px}.brand{display:block;padding:4px 0 0!important}.bar ul{padding:0 0 2px}:root{scroll-padding-top:104px}
+  .bar .wrap{display:block;padding-top:8px}.brand{display:block;padding:4px 0 0!important}.bar ul{padding:0 0 2px}:root{scroll-padding-top:80px}
   .course{grid-template-columns:68px minmax(0,1fr) 84px 44px}.course input.name{grid-column:1/4;grid-row:1}
   .course .remove{grid-column:4;grid-row:1}.course .drop{grid-column:3/5}.slip{padding:18px;margin-right:12px}
   .slip::before{transform:translate(6px,6px)}.slip::after{transform:translate(12px,12px)}
