@@ -52,10 +52,23 @@ export function App() {
 
   return (
     <>
-      <header className="band top">
+      <nav className="bar" aria-label="Sections">
         <div className="wrap">
-          <h1>Before You Drop</h1>
-          <p className="lead">Dropping a course can cost you aid. Try it here first and see what each rule says.</p>
+          <a className="brand" href="#top">Before You Drop</a>
+          <ul>
+            <li><a href="#aid-h">Your aid</a></li>
+            <li><a href="#you-h">Your record</a></li>
+            {!errors.length && awards.length > 0 && <li><a href="#cmp-h">Compare</a></li>}
+            <li><a href="#loan-h">Borrowing</a></li>
+            {message && !errors.length && <li><a href="#ask-h">Ask</a></li>}
+            {appealable.length > 0 && <li><a href="#appeal-h">Appeal</a></li>}
+          </ul>
+        </div>
+      </nav>
+      <header className="band top" id="top">
+        <div className="wrap">
+          <h1>Dropping a course can cost you aid</h1>
+          <p className="lead">Press Drop on a course to see what each of your awards would do.</p>
           <div className="work">
             <Slip student={student} onChange={update} />
             <section className="outcome" aria-labelledby="out-h">
@@ -79,8 +92,12 @@ export function App() {
 
       <main>
         <section className="band" aria-labelledby="aid-h">
-          <div className="wrap">
-            <h2 id="aid-h">Which aid do you have?</h2>
+          <div className="wrap split">
+            <div className="head">
+              <h2 id="aid-h">Which aid do you have?</h2>
+              <p>Tick everything you receive. Each award is checked against its own rules.</p>
+            </div>
+            <div>
             <ul className="awards">
               {allAwards.map((a) => (
                 <li key={a.id}><label htmlFor={`award-${a.id}`}>
@@ -97,22 +114,33 @@ export function App() {
             {editing
               ? <CustomForm key={editing === "new" ? "new" : editing.id} initial={editing === "new" ? undefined : editing} onSave={saveCustom} onCancel={() => setEditing(null)} />
               : <div className="buttons"><button type="button" id="add-own" onClick={() => setEditing("new")}>Add my own scholarship</button><span>Not listed? Enter the rules from your award letter.</span></div>}
+            </div>
           </div>
         </section>
 
         <section className="band tint" aria-labelledby="you-h">
-          <div className="wrap">
+          <div className="wrap split">
+            <div className="head">
             <h2 id="you-h">Your record so far</h2>
             <p>Use your transcript. Leave a GPA empty if you don't know it, and the app will tell you what it can't check.</p>
+            </div>
+            <div>
             <Glossary />
+            <h3>Before this term</h3>
             <div className="fields">
               <NumberField id="attempted" label="Credits attempted before this term" value={student.attempted} onChange={field("attempted")} />
               <NumberField id="completed" label="Credits completed before this term" value={student.completed} onChange={field("completed")} />
               <NumberField id="graded" label="Credits with an A to F grade" value={student.graded} onChange={field("graded")} help="Leave out withdrawals and pass/fail courses." />
               <NumberField id="gpa" label="Overall GPA" value={student.gpa} onChange={field("gpa")} optional step={0.001} max={4} />
+            </div>
+            <h3>Last term</h3>
+            <div className="fields">
               <NumberField id="lastEnrolled" label="Credits enrolled last term" value={student.lastEnrolled} onChange={field("lastEnrolled")} help="Enter 0 if this is the first term of the year." />
               <NumberField id="lastEarned" label="Credits passed last term" value={student.lastEarned} onChange={field("lastEarned")} />
               <NumberField id="lastGpa" label="GPA last term" value={student.lastGpa} onChange={field("lastGpa")} optional step={0.001} max={4} />
+            </div>
+            <h3>Your degree and awards</h3>
+            <div className="fields">
               <NumberField id="programCredits" label="Credits your degree needs" value={student.programCredits} onChange={field("programCredits")} />
               <NumberField id="summerPlanned" label="Credits planned for summer" value={student.summerPlanned} onChange={field("summerPlanned")} />
               {held.includes("ksu-24") && <NumberField id="letterGpa" label="GPA in your Kansas State award letter" value={student.letterGpa} onChange={field("letterGpa")} optional step={0.01} max={4} />}
@@ -132,6 +160,7 @@ export function App() {
               <button type="button" className="quiet" onClick={() => { forget(); setCopied(""); setEditing(null); setState({ student: structuredClone(blank), held: ["arizona-sap"], isExample: false, custom: [], loan: blankLoan }); }}>Clear and start mine</button>
             </div>
             <p><small>Your courses, grades and awards stay in this browser. Only the borrowing estimate below sends anything, and only when you press its button.</small></p>
+            </div>
           </div>
         </section>
 
@@ -145,16 +174,18 @@ export function App() {
           </section>
         )}
 
-        <section className="band" aria-labelledby="loan-h">
-          <div className="wrap">
-            <h2 id="loan-h">What would losing an award cost?</h2>
-            <p>Optional. GradBuddy works out the loans you might need with the award and without it.</p>
+        <section className="band tint" aria-labelledby="loan-h">
+          <div className="wrap split">
+            <div className="head">
+              <h2 id="loan-h">What would losing an award cost?</h2>
+              <p>Optional. GradBuddy works out the loans you might need with the award and without it.</p>
+            </div>
             <Loans value={state.loan} onChange={(loan) => setState((p) => ({ ...p, loan }))} />
           </div>
         </section>
 
         {message && !errors.length && (
-          <section className="band tint" aria-labelledby="ask-h">
+          <section className="band" aria-labelledby="ask-h">
             <div className="wrap ask">
               <div>
                 <h2 id="ask-h">Ask your aid office</h2>
@@ -166,7 +197,7 @@ export function App() {
           </section>
         )}
         {appealable.length > 0 && (
-          <section className="band" aria-labelledby="appeal-h">
+          <section className="band tint" aria-labelledby="appeal-h">
             <div className="wrap">
               <h2 id="appeal-h">If you lose aid, appeal</h2>
               <Appeal results={appealable} />
